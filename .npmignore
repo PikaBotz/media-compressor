@@ -1,0 +1,5 @@
+test/
+examples/
+.github/
+.eslint*
+tsup.config.js
