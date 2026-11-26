@@ -2,11 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
-const cli = new URL("../bin/media-compressor.js", import.meta.url);
+const cli = fileURLToPath(new URL("../bin/media-compressor.js", import.meta.url));
 const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 function run(args) {
-  return spawnSync(process.execPath, [cli.pathname, ...args], { encoding: "utf8" });
+  return spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
 }
 
 test("CLI help and version exit successfully", () => {
